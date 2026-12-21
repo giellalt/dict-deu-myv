@@ -1,0 +1,85 @@
+<!-- Dictionary root -->
+<!ELEMENT r (lics, e+)>
+<!ATTLIST r
+    xmlns:xsi CDATA #REQUIRED
+    xmlns:xs CDATA #REQUIRED
+    xmlns:hfp CDATA #REQUIRED
+    xmlns:fn CDATA #REQUIRED
+    xsi:noNamespaceSchemaLocation CDATA #REQUIRED
+    xml:lang CDATA #REQUIRED
+>
+
+<!-- Header with license, references, and source notes -->
+<!ELEMENT lics (lic, ref, sourcenote)>
+<!ATTLIST lics
+    xml:space (default | preserve) #REQUIRED
+>
+
+<!-- License text -->
+<!ELEMENT lic (#PCDATA | a)*>
+<!ATTLIST lic
+    xml:lang CDATA #REQUIRED
+>
+
+<!-- Link text -->
+<!ELEMENT a (#PCDATA)>
+
+<!-- Reference -->
+<!ELEMENT ref (#PCDATA | a)*>
+
+<!-- Note about a dictionary source -->
+<!ELEMENT sourcenote (#PCDATA | a)*>
+
+<!-- Dictionary entry -->
+<!ELEMENT e (lg, mg+)>
+
+<!-- Lemma group -->
+<!ELEMENT lg (l, variants?, stg?)>
+
+<!-- Lemma -->
+<!ELEMENT l (#PCDATA)>
+<!ATTLIST l
+    pos CDATA #REQUIRED
+    gov CDATA #IMPLIED
+    val CDATA #IMPLIED
+>
+
+<!-- Stem group -->
+<!ELEMENT stg (st)>
+
+<!-- Stem -->
+<!ELEMENT st EMPTY>
+
+<!-- Variants -->
+<!ELEMENT variants (l_syn)>
+
+<!-- Synonymous lemma -->
+<!ELEMENT l_syn (#PCDATA)>
+
+<!-- Meaning group -->
+<!ELEMENT mg (field?, tg)>
+
+<!-- Translation group -->
+<!ELEMENT tg (t*, tCtn?)>
+<!ATTLIST tg
+    xml:lang CDATA #REQUIRED
+>
+
+<!-- Translation -->
+<!ELEMENT t (#PCDATA)>
+<!ATTLIST t
+    pos CDATA #REQUIRED
+    gov CDATA #IMPLIED
+    val CDATA #IMPLIED
+    range CDATA #IMPLIED
+    def CDATA #IMPLIED
+>
+
+<!-- T Ctn -->
+<!ELEMENT tCtn (t, re)>
+
+<!-- Domain or usage restriction -->
+<!ELEMENT re (#PCDATA)>
+
+<!-- Field -->
+<!ELEMENT field (#PCDATA)>
